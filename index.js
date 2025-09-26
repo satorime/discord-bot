@@ -17,6 +17,349 @@ import {
 
 const client = new Client({ intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages] });
 
+// Drop data for the askdrop command
+const dropData = {
+	// Dragon Fangs Hill (Original)
+	"rec runes": {
+		locations: ["Dragon Fangs Hill(D-Water)"],
+		rate: "20%",
+		mobs: ["Blood Sucking Viper", "Poisoned Teeth Attackwolf", "Basefarm Rotten Corpse", "Basefarm Dead Woman"]
+	},
+	"grb rec runes": {
+		locations: ["GRB"],
+		rate: "20%",
+		mobs: ["GRB Mobs"]
+	},
+	"union summon stone": {
+		locations: ["AH Merchant"],
+		rate: "200k each",
+		mobs: ["Merchant"]
+	},
+	"kzarka drops": {
+		locations: ["D2"],
+		rate: "100%",
+		respawn: "12 hours",
+		mobs: ["Kzarka"],
+		items: ["Flash lvl 1", "Flash lvl 1", "Elemental Lapis Lv1", "Elemental Lapis Lv1", "Goddess weapons Lv46-50"]
+	},
+	"geist drops": {
+		locations: ["D-Waters Lupes/Rivalis River"],
+		rate: "100%",
+		respawn: "3 hours",
+		mobs: ["Geist"],
+		items: ["Def/Power Lapisia", "Def/Power Lapisia", "SBR Special Hammer"]
+	},
+
+	// Shaiya Beginning: Reborn - MAP 1
+	"blue capes": {
+		locations: ["MAP 1"],
+		rate: "10%",
+		mobs: ["Blue Capes"],
+		items: ["Cape of the Defender"]
+	},
+	"blue accessories": {
+		locations: ["MAP 1"],
+		rate: "10%",
+		mobs: ["Blue Accessories"],
+		items: ["Heartbeat (no slots)"]
+	},
+	"nightmare core": {
+		locations: ["MAP 1"],
+		rate: "15%",
+		mobs: ["Mobs"]
+	},
+
+	// MAP 2
+	"magic leather": {
+		locations: ["MAP 2"],
+		rate: "15%",
+		mobs: ["Mobs"]
+	},
+
+	// MAP 3
+	"cursed magic leather": {
+		locations: ["MAP 3"],
+		rate: "15%",
+		mobs: ["Mobs"],
+		items: ["Cursed Magic Leather", "Spirit Silk"]
+	},
+
+	// Pando / Lanhaar
+	"helmet lapis": {
+		locations: ["Pando", "Lanhaar"],
+		rate: "15%",
+		mobs: ["Mobs"]
+	},
+	"goddess weapons 35-38": {
+		locations: ["Pando", "Lanhaar"],
+		rate: "5%",
+		mobs: ["Mobs"],
+		items: ["Goddess Weapons Lv35-38"]
+	},
+	"hard leather": {
+		locations: ["Pando", "Lanhaar"],
+		rate: "15%",
+		mobs: ["Mobs"],
+		items: ["Hard Leather", "Dragonite Stone"]
+	},
+
+	// Stigma / AR
+	"lapis lvl 5": {
+		locations: ["Stigma", "AR"],
+		rate: "15%",
+		mobs: ["Mobs"]
+	},
+	"lapis lvl 5 boss": {
+		locations: ["Stigma", "AR"],
+		rate: "100%",
+		mobs: ["Mini-Bosses"]
+	},
+
+	// CL / FL Dungeon
+	"legendary gears 40+": {
+		locations: ["CL/FL Dungeon (Floor 1-2)"],
+		rate: "10%",
+		mobs: ["Mobs"],
+		items: ["Legendary Gears Lv40+"]
+	},
+	"legendary gears 50+": {
+		locations: ["CL/FL Dungeon (Floor 1-2)"],
+		rate: "10%",
+		mobs: ["Mobs"],
+		items: ["Legendary Gears Lv50+"]
+	},
+
+	// D-Water
+	"magic silk": {
+		locations: ["D-Water"],
+		rate: "15%",
+		mobs: ["Mobs"],
+		items: ["Magic Silk", "Spirit Lost", "Golden Bark", "Magic Spool", "Manitou Core"]
+	},
+	"gold magic silk": {
+		locations: ["D-Water"],
+		rate: "15%",
+		mobs: ["Mobs"],
+		items: ["Gold Magic Silk", "Magic Alchemy Powder"]
+	},
+	"great potions": {
+		locations: ["D-Water"],
+		rate: "20%",
+		mobs: ["Mobs"]
+	},
+	"lapis lvl 4": {
+		locations: ["D-Water"],
+		rate: "50%",
+		mobs: ["Mobs"]
+	},
+	"fragment of king's wrath": {
+		locations: ["D-Water"],
+		rate: "5%",
+		mobs: ["All Altars/Relics"]
+	},
+	"holy water of borderland": {
+		locations: ["D-Water"],
+		rate: "100%",
+		mobs: ["All Altars/Relics"]
+	},
+	"recreation runes": {
+		locations: ["D-Water"],
+		rate: "5%",
+		mobs: ["Entis/Heres Altar Mobs"]
+	},
+	"ice cream": {
+		locations: ["D-Water"],
+		rate: "5%",
+		mobs: ["Entis/Heres Altar Mobs"],
+		items: ["Ice Cream (Melon/Grapes)"]
+	},
+
+	// Dungeons D1-D2, Kimu Room
+	"linking hammer lvl 6": {
+		locations: ["D1-D2", "Kimu Room 1st floor"],
+		rate: "20%",
+		mobs: ["Mobs"]
+	},
+	"linking hammer lvl 7": {
+		locations: ["D1-D2", "Kimu Room 1st floor"],
+		rate: "5%",
+		mobs: ["Mobs"]
+	},
+	"lucky charm": {
+		locations: ["D1-D2", "Kimu Room 1st floor"],
+		rate: "5%",
+		mobs: ["Mobs"]
+	},
+	"small extraction hammer": {
+		locations: ["D1-D2", "Kimu Room 1st floor"],
+		rate: "5%",
+		mobs: ["Mobs"]
+	},
+
+	// Sera Room - Sky City
+	"sacra soul": {
+		locations: ["Sera Room - Sky City"],
+		rate: "15%",
+		mobs: ["Angel Mobs"],
+		items: ["Sacra Soul", "Angelic Core"]
+	},
+	"snowboard mount": {
+		locations: ["Sera Room - Sky City"],
+		rate: "5%",
+		mobs: ["Angel Mobs"]
+	},
+	"cape lvl 48": {
+		locations: ["Sera Room - Sky City"],
+		rate: "5%",
+		mobs: ["Angel Mobs"]
+	},
+	"lvl56 pre-eled weapons": {
+		locations: ["Sera Room - Sky City"],
+		rate: "5%",
+		mobs: ["Angel Mobs"],
+		items: ["Lvl56 Pre-eled weapons (non-enchant)"]
+	},
+
+	// Stable Erde - Jungle
+	"dual lapis": {
+		locations: ["Stable Erde - Jungle"],
+		rate: "20%",
+		mobs: ["Mobs"]
+	},
+	"dark core": {
+		locations: ["Stable Erde - Jungle"],
+		rate: "15%",
+		mobs: ["Mobs"],
+		items: ["Dark Core", "Diabolic Core", "Rough Metal Piece", "Dark Mage Stone"]
+	},
+	"black magician rune": {
+		locations: ["Stable Erde - Jungle"],
+		rate: "15%",
+		mobs: ["Mobs"],
+		items: ["Black Magician Rune", "Black Magician Bloodstone", "Stable Core"]
+	},
+	"green gears 55+": {
+		locations: ["Stable Erde - Jungle"],
+		rate: "5%",
+		mobs: ["Mobs"],
+		items: ["Green Gears Lvl 55+"]
+	},
+	"sonic lapis lv2": {
+		locations: ["Stable Erde - Jungle"],
+		rate: "20%",
+		mobs: ["Mini-Bosses (Darkfear, Mistburn)"],
+		bosses: ["Zululu", "Lapalu", "Pantanu", "Virudas", "Brando", "Quantarus", "Heraqul"]
+	},
+
+	// Deep Desert - 1
+	"dual lapis lvl 1-4": {
+		locations: ["Deep Desert - 1"],
+		rate: "20%",
+		mobs: ["Mobs"]
+	},
+	"desert essence": {
+		locations: ["Deep Desert - 1"],
+		rate: "15%",
+		mobs: ["Mobs"],
+		items: ["Desert Essence", "Desert Core", "Desert Crystal"]
+	},
+
+	// Deep Desert - 2
+	"accessory lapis": {
+		locations: ["Deep Desert - 2"],
+		rate: "20%",
+		mobs: ["Mobs"]
+	},
+	"deadly poison essence": {
+		locations: ["Deep Desert - 2"],
+		rate: "15%",
+		mobs: ["Mobs"],
+		items: ["Deadly Poison Essence", "Scorpion Leather", "Desert Animal Leather"]
+	},
+
+	// GRB Map
+	"etin 100": {
+		locations: ["GRB Map"],
+		rate: "30%",
+		mobs: ["Mobs"]
+	},
+	"etin 1000": {
+		locations: ["GRB Map"],
+		rate: "100%",
+		mobs: ["All Bosses"]
+	},
+
+	// Bosses
+	"ec rc bosses": {
+		locations: ["EC/RC Bosses"],
+		rate: "100%",
+		respawn: "12 hours",
+		mobs: ["EC/RC Bosses"],
+		items: ["5M Gold Bar", "Goddess Weapons Lv36-44 (50%)", "Heroic Accessories (20%)", "Power/Defense Lapisia of Syeeric (100%)"]
+	},
+	"cd fd": {
+		locations: ["CD/FD"],
+		rate: "100%",
+		respawn: "3 days",
+		mobs: ["CD/FD"],
+		items: ["50M Gold Bar", "4-slot Yellow Weapons Lv50-54"]
+	},
+	"sera": {
+		locations: ["Sera"],
+		rate: "100%",
+		respawn: "12 hours",
+		mobs: ["Sera"],
+		items: ["Elemental Lapis Lvl 1", "Flash Lapis Lvl 1", "Goddess weapons lvl 51-55"]
+	},
+	"kimuraku": {
+		locations: ["Kimuraku"],
+		rate: "100%",
+		respawn: "12 hours",
+		mobs: ["Kimuraku"],
+		items: ["Elemental Lapis Lvl 1", "Flash Lapis Lvl 1", "Goddess weapons lvl 51-55"]
+	},
+	"dios exiel": {
+		locations: ["Dios Exiel"],
+		rate: "100%",
+		respawn: "3 days",
+		mobs: ["Dios Exiel"],
+		items: ["50m Gold Bar", "Goddess Weapons Lv51-55", "5 slotted yellow weapons lvl 56"]
+	},
+	"dios exiel clones": {
+		locations: ["Dios Exiel Clones"],
+		rate: "100%",
+		mobs: ["Dios Exiel Clones"],
+		items: ["Elemental Lapis Lvl 1", "Flash Lapis Lvl 1"]
+	}
+};
+
+// Search function for drop data
+function searchDropData(query) {
+	const results = [];
+	const queryLower = query.toLowerCase();
+	
+	for (const [key, data] of Object.entries(dropData)) {
+		if (key.includes(queryLower) || 
+			data.locations.some(loc => loc.toLowerCase().includes(queryLower)) ||
+			data.mobs.some(mob => mob.toLowerCase().includes(queryLower)) ||
+			(data.items && data.items.some(item => item.toLowerCase().includes(queryLower))) ||
+			(data.bosses && data.bosses.some(boss => boss.toLowerCase().includes(queryLower)))) {
+			results.push({ key, data });
+		}
+	}
+	
+	// Sort results by relevance (exact matches first, then partial matches)
+	results.sort((a, b) => {
+		const aExact = a.key.toLowerCase() === queryLower;
+		const bExact = b.key.toLowerCase() === queryLower;
+		if (aExact && !bExact) return -1;
+		if (!aExact && bExact) return 1;
+		return a.key.localeCompare(b.key);
+	});
+	
+	return results;
+}
+
 // In-memory store of scheduled jobs: jobId -> job
 const scheduledJobs = new Map();
 const wizardStates = new Map(); // userId -> { title, content, timeStr, intervalMinutes, count, channelId, imageUrl }
@@ -73,14 +416,26 @@ const sbCommand = new SlashCommandBuilder()
 			.addStringOption((option) =>
 				option.setName('job_id').setDescription('Job ID to cancel').setRequired(true)
 			)
+	)
+	.addSubcommand((sub) =>
+		sub
+			.setName('askdrop')
+			.setDescription('Ask about item drop locations and rates')
+			.addStringOption((option) =>
+				option.setName('item').setDescription('Item name to search for').setRequired(true)
+			)
+	)
+	.addSubcommand((sub) =>
+		sub
+			.setName('link-enchant')
+			.setDescription('Show enchantment rates and lapis linking rates')
 	);
 
 const commands = [sbCommand.toJSON()];
 
 function userHasSchedulePermission(member) {
 	return (
-		member.permissions.has(PermissionFlagsBits.ManageGuild) ||
-		member.permissions.has(PermissionFlagsBits.ManageMessages)
+		member.permissions.has(PermissionFlagsBits.Administrator)
 	);
 }
 
@@ -384,6 +739,134 @@ client.on('interactionCreate', async (interaction) => {
 			return `ID: ${j.id} | Channel: <#${j.channelId}> | Every ${j.intervalLabel} | Remaining: ${j.remaining} | Next: ${next}`;
 		});
 		await interaction.reply({ content: lines.join('\n'), ephemeral: true });
+		} else if (commandName === 'sb' && interaction.options.getSubcommand() === 'askdrop') {
+			const itemName = interaction.options.getString('item', true);
+			const results = searchDropData(itemName);
+
+			if (results.length === 0) {
+				await interaction.reply({ 
+					content: `No drop data found for "${itemName}". Try searching for: rec runes, kzarka, geist, blue capes, magic leather, dual lapis, dark core, sera, kimuraku, dios exiel, etc.`, 
+					ephemeral: true 
+				});
+				return;
+			}
+
+			const embed = new EmbedBuilder()
+				.setTitle(`📦 Drop Data for "${itemName}"`)
+				.setColor(0x00ff00)
+				.setTimestamp();
+
+			// Build description for each result
+			const descriptions = results.map((r, index) => {
+				let desc = `**${index + 1}. ${r.key.toUpperCase()}**\n`;
+				desc += `📍 **Location:** ${r.data.locations.join(', ')}\n`;
+				desc += `📊 **Drop Rate:** ${r.data.rate}\n`;
+				if (r.data.mobs) {
+					desc += `👹 **Mobs:** ${r.data.mobs.join(', ')}\n`;
+				}
+				if (r.data.bosses) {
+					desc += `👑 **Bosses:** ${r.data.bosses.join(', ')}\n`;
+				}
+				if (r.data.items) {
+					desc += `🎁 **Items:** ${r.data.items.join(', ')}\n`;
+				}
+				if (r.data.respawn) {
+					desc += `⏰ **Respawn:** ${r.data.respawn}\n`;
+				}
+				return desc;
+			});
+
+			embed.setDescription(descriptions.join('\n'));
+
+			await interaction.reply({ embeds: [embed] });
+		} else if (commandName === 'sb' && interaction.options.getSubcommand() === 'link-enchant') {
+			const embed = new EmbedBuilder()
+				.setTitle('⚔️ Enchantment Rates: Weapons and Gears ⚔️')
+				.setColor(0x00ff00)
+				.setTimestamp();
+
+			// Enchantment rates section
+			const enchantmentRates = [
+				'✅ **[1] - 100%**',
+				'✅ **[2] - 100%**',
+				'✅ **[3] - 100%**',
+				'🟡 **[4] - 50%**',
+				'🟡 **[5] - 40%**',
+				'🟡 **[6] - 30%**',
+				'🟡 **[7] - 20%**',
+				'🟡 **[8] - 10%**',
+				'❗ **[9] - 5%**',
+				'❗ **[10] - 1%**'
+			];
+
+			embed.setDescription(enchantmentRates.join('\n'));
+
+			// Add enchantment rates as a field
+			embed.addFields({
+				name: '📊 Enchantment Success Rates',
+				value: enchantmentRates.join('\n'),
+				inline: false
+			});
+
+			// Add lapis linking rates header
+			embed.addFields({
+				name: '💎 Lapis Linking Rates',
+				value: 'Detailed success rates for each lapis type:',
+				inline: false
+			});
+
+			// Add each lapis type as a separate field
+			embed.addFields(
+				{
+					name: '🔵 Dual Lapis Lvl 1-4',
+					value: '**No hammer:** 17%\n**LH 7:** 50%\n**SBR Hammer:** 50%\n**Needs Lucky Charm:** ❌ No',
+					inline: true
+				},
+				{
+					name: '🔵 Lvl 5 Lapis',
+					value: '**No hammer:** 9%\n**LH 7:** 36%\n**SBR Hammer:** 50%\n**Needs Lucky Charm:** ❌ No',
+					inline: true
+				},
+				{
+					name: '🔵 Helmet Lapis',
+					value: '**No hammer:** 9%\n**LH 7:** 36%\n**SBR Hammer:** 50%\n**Needs Lucky Charm:** ❌ No',
+					inline: true
+				},
+				{
+					name: '🟡 Sonic Lapis Lvl 2',
+					value: '**No hammer:** 9%\n**LH 7:** 36%\n**SBR Hammer:** 50%\n**Needs Lucky Charm:** ✅ **Yes**',
+					inline: true
+				},
+				{
+					name: '🟡 Flash Lapis Lvl 1',
+					value: '**No hammer:** 1%\n**LH 7:** 4%\n**SBR Hammer:** 8%\n**Needs Lucky Charm:** ✅ **Yes**',
+					inline: true
+				},
+				{
+					name: '🟡 Elemental Lapis Lvl 1',
+					value: '**No hammer:** 1%\n**LH 7:** 4%\n**SBR Hammer:** 8%\n**Needs Lucky Charm:** ❌ No',
+					inline: true
+				},
+				{
+					name: '🟡 Lvl 6 Lapis',
+					value: '**No hammer:** 1%\n**LH 7:** 3%\n**SBR Hammer:** 8%\n**Needs Lucky Charm:** ❌ No',
+					inline: true
+				},
+				{
+					name: '🟡 Accessory Lapis',
+					value: '**No hammer:** 1%\n**LH 7:** 3%\n**SBR Hammer:** 8%\n**Needs Lucky Charm:** ✅ **Yes**',
+					inline: true
+				}
+			);
+
+			// Add note about rates
+			embed.addFields({
+				name: '📝 Important Note',
+				value: '*These link rates are flat rates and do not factor in Bless and Guildhouse Blacksmith Upgrade. Link rates will improve with Bless and/or Guildhouse Blacksmith Upgrade.*',
+				inline: false
+			});
+
+			await interaction.reply({ embeds: [embed] });
 		}
 		return;
 	}
